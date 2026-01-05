@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>The Wedding of Fitri & Bayu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #00a8e8; 
+      --secondary: #ffffff; 
+      --accent: #d4af37; 
+      --text-dark: #2c2c2c;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-dark);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .body-overlay { 
+      min-height: 100vh; 
+      width: 100%; 
+      background: rgba(255, 255, 255, 0.4); 
+    }
+
+    @keyframes falling {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    .petal {
+      position: fixed; top: -10%; background: white;
+      border-radius: 150% 0 150% 0; opacity: 0.5; pointer-events: none;
+      z-index: 999; animation: falling linear infinite;
+    }
+
+    .reveal { opacity: 0; transform: translateY(50px); transition: all 1.2s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .cover {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; color: white; position: relative;
+    }
+    .cover-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(0, 168, 232, 0.4), rgba(0, 80, 150, 0.7)),
+                  url('bg.jpg') center/cover no-repeat;
+      z-index: -1;
+    }
+    
+    h1 { 
+      font-family: 'Great Vibes', cursive; 
+      font-size: 4.5rem; 
+      margin: 10px 0; 
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.5); 
+      color: var(--accent); 
+    }
+
+    .box-card {
+      background: var(--primary); 
+      padding: 40px 20px; border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); 
+      max-width: 600px; margin: 30px auto;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .img-mempelai {
+      width: 220px; height: 320px; object-fit: cover;
+      border-radius: 110px 110px 20px 20px; border: 6px solid rgba(255,255,255,0.3);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin-bottom: 15px;
+    }
+
+    .gallery-slider {
+      display: flex; overflow-x: auto; gap: 15px; padding: 20px;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .gallery-slider::-webkit-scrollbar { display: none; }
+    .gallery-item { flex: 0 0 80%; scroll-snap-align: center; }
+    .gallery-item img {
+      width: 100%; border-radius: 20px; border: 5px solid white;
+    }
+
+    .countdown-wrapper { display: flex; justify-content: center; gap: 10px; margin: 25px 0; }
+    .cd-item {
+        background: rgba(255, 255, 255, 0.2); color: white; width: 65px; padding: 10px 0; border-radius: 12px;
+    }
+    .cd-item span { display: block; font-size: 1.3rem; font-weight: bold; }
+
+    .btn {
+      padding: 15px 40px; background: white; color: var(--primary);
+      border-radius: 50px; text-decoration: none; font-weight: 700;
+      display: inline-block; transition: 0.3s; border: none; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    #musicBtn {
+      position: fixed; bottom: 25px; left: 25px; z-index: 1000;
+      width: 50px; height: 50px; border-radius: 50%; border: none;
+      background: var(--primary); color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); cursor: pointer;
+    }
+
+    #giftContainer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.8s ease-in-out, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    #giftContainer.active {
+      max-height: 1000px; 
+      opacity: 1;
+    }
+
+    .rekening-card {
+      background: white; color: var(--text-dark); padding: 25px; border-radius: 20px; margin: 20px 0;
+    }
+    .rekening-card img { width: 120px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto; }
+    .btn-copy {
+      background: var(--primary); color: white; border: none; padding: 10px 20px;
+      border-radius: 10px; cursor: pointer; font-size: 0.8rem; margin-top: 10px; font-weight: bold;
+    }
+
+    .spinning { animation: rotate 4s linear infinite; }
+    @keyframes rotate { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+<div class="body-overlay">
+  <div id="petal-container"></div>
+  <audio id="music" loop><source src="musik.mp3" type="audio/mpeg"></audio>
+  <button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+  <section class="cover">
+    <div class="cover-bg"></div>
+    <div class="reveal active">
+      <p style="letter-spacing: 5px;">THE WEDDING OF</p>
+      <h1>Fitri & Bayu</h1>
+      <p>Kepada Yth:</p>
+      <h2 id="tamu" style="color: white; font-family: 'Playfair Display'; margin-bottom: 30px;">Tamu Undangan</h2>
+      <button class="btn" style="background: var(--primary); color: white;" onclick="openInvitation()">BUKA UNDANGAN</button>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding: 40px 10px;">
+    <div class="box-card">
+        <i class="fas fa-quote-left" style="color: rgba(255,255,255,0.5); margin-bottom: 20px; font-size: 1.5rem;"></i>
+        <p style="font-style: italic; font-size: 0.95rem; line-height: 2;">
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <p style="font-weight: bold; color: var(--accent);">( QS. Ar-Rum: 21 )</p>
+        <hr style="width: 50%; opacity: 0.2; margin: 20px auto;">
+        <p style="font-style: italic; font-size: 0.95rem;">
+            "Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah)."
+        </p>
+        <p style="font-weight: bold; color: var(--accent);">( QS. Az-Zariyat: 49 )</p>
+    </div>
+  </section>
+
+  <section id="content" class="reveal">
+    <div class="box-card">
+      <p style="margin-bottom: 30px;">Assalamu'alaikum Wr. Wb.<br>Maha Suci Allah yang telah menciptakan mahluk-Nya berpasang-pasangan. Dengan memohon ridho-Nya, kami mengundang Anda dalam acara kami:</p>
+      
+      <img src="wanita.jpg" class="img-mempelai">
+      <h2 style="font-family: 'Playfair Display'; color: white; margin: 0;">Fitriiana</h2>
+      <p style="color: rgba(255,255,255,0.8); font-weight: 600;">(Fitri)</p>
+      <p>Anak ke-2 dari<br><b>Bapak Misran & Ibu Sulasih</b></p>
+      <p style="font-size: 0.75rem;">Alamat: Ds. Bulakrejo katikan, RT.6/RW.6, Kec. Kedunggalar, Kab.Ngawi</p>
+      
+      <div style="font-family: 'Great Vibes'; font-size: 3rem; color: var(--accent); margin: 15px 0;">&</div>
+      
+      <img src="pria.jpg" class="img-mempelai">
+      <h2 style="font-family: 'Playfair Display'; color: white; margin: 0;">Bayu Ahmad Munandar</h2>
+      <p style="color: rgba(255,255,255,0.8); font-weight: 600;">(Bayu)</p>
+      <p>Anak ke-1 dari<br><b>Bapak Supardi & Ibu Sugiarti</b></p>
+      <p style="font-size: 0.75rem;">Alamat: Kedoya Utara, Kec. Kebon Jeruk, Jakarta Barat</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 style="font-family: 'Great Vibes'; font-size: 3rem; color: var(--primary); text-shadow: 1px 1px 2px white;">Our Moments</h2>
+    <div class="gallery-slider" id="autoSlider">
+      <div class="gallery-item"><img src="foto1.jpg"></div>
+      <div class="gallery-item"><img src="foto2.jpg"></div>
+      <div class="gallery-item"><img src="foto3.jpg"></div>
+      <div class="gallery-item"><img src="foto4.jpg"></div>
+      <div class="gallery-item"><img src="foto5.jpg"></div>
+      <div class="gallery-item"><img src="foto6.jpg"></div>
+      <div class="gallery-item"><img src="foto7.jpg"></div>
+      <div class="gallery-item"><img src="foto8.jpg"></div>
+      <div class="gallery-item"><img src="foto9.jpg"></div>
+      <div class="gallery-item"><img src="foto10.jpg"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="box-card">
+      <h2 style="font-family: 'Playfair Display'; color: var(--accent);">Save The Date</h2>
+      <div class="countdown-wrapper">
+        <div class="cd-item"><span id="days">00</span><small>HARI</small></div>
+        <div class="cd-item"><span id="hours">00</span><small>JAM</small></div>
+        <div class="cd-item"><span id="mins">00</span><small>MENIT</small></div>
+        <div class="cd-item"><span id="secs">00</span><small>DETIK</small></div>
+      </div>
+      <div style="text-align: left; padding: 10px;">
+          <h3 style="color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.2);">Akad Nikah</h3>
+          <p><b>Minggu, 8 Februari 2026</b></p>
+          <p>Jam: 07.00 WIB</p>
+          <h3 style="color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.2); margin-top: 25px;">Resepsi</h3>
+          <p><b>Minggu, 8 Februari 2026</b></p>
+          <p>Jam: 10.00 WIB - Selesai</p>
+          <p style="margin-top: 20px; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px;">
+              <i class="fas fa-map-marker-alt"></i> <b>Lokasi Acara:</b><br>
+              Kediaman mempelai wanita, Ds. Bulakrejo katikan, RT.6/RW.6, Kec. Kedunggalar, Kab.Ngawi
+          </p>
+      </div>
+      <a href="https://maps.app.goo.gl/2gzK7nJKqwUCetyX8" target="_blank" class="btn" style="margin-top: 15px;">BUKA GOOGLE MAPS</a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="box-card">
+      <h2 style="font-family: 'Playfair Display'; color: var(--accent);">Wedding Gift</h2>
+      <p style="font-size: 0.9rem; margin-bottom: 25px;">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin mengirim kado digital, silakan klik tombol:</p>
+      
+      <button id="showGiftBtn" class="btn" onclick="toggleGift()" style="background: var(--accent); color: white;">
+        <i class="fas fa-gift"></i> Tampilkan Rekening
+      </button>
+
+      <div id="giftContainer">
+        <div class="rekening-card">
+          <img src="bni.png" alt="Logo BNI">
+          <p id="rekBNI" style="font-weight: bold; font-size: 1.2rem;">523328528</p>
+          <p>A.n <b>Fitriana</b></p>
+          <button class="btn-copy" onclick="copyText('rekBNI')">Salin Rekening</button>
+        </div>
+
+        <div class="rekening-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/1200px-Bank_Central_Asia.svg.png" alt="Logo BCA">
+          <p id="rekBCA" style="font-weight: bold; font-size: 1.2rem;">4810280463</p>
+          <p>A.n <b>Bayu Ahmad Munandar</b></p>
+          <button class="btn-copy" onclick="copyText('rekBCA')">Salin Rekening</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="box-card">
+        <p style="font-style: italic;">
+            "Ya Allah, berkatilah pernikahan kami, jadikanlah kami pasangan yang senantiasa bersyukur dan saling mencintai di jalan-Mu."
+        </p>
+        <p style="margin-top: 30px;">Terima kasih atas doa restunya.</p>
+        <p>Wassalamu'alaikum Wr. Wb.</p>
+        <h2 style="font-family: 'Great Vibes'; font-size: 2.5rem; color: var(--accent); margin-top: 10px;">Bayu & Fitri</h2>
+    </div>
+  </section>
+
+  <footer style="padding: 40px 20px; font-size: 0.7rem; color: var(--primary); text-shadow: 1px 1px 0px white;">
+    <p>© 2025 Fitri & Bayu Wedding</p>
+  </footer>
+</div>
+
+<script>
+  let autoScrollActive = false;
+  let scrollInterval;
+  let galleryInterval;
+
+  // AUTO SCROLL LAYAR (DIPERCEPAT)
+  function startAutoScroll() {
+    if (autoScrollActive) return;
+    autoScrollActive = true;
+    scrollInterval = setInterval(() => {
+      window.scrollBy(0, 2); // Angka 2 membuat jalan lebih cepat dibanding sebelumnya
+      if ((window.innerHeight + window.pageYOffset) >= document.body.offsetHeight) {
+        stopAutoScroll();
+      }
+    }, 20); // Interval lebih rapat agar gerakan tetap halus walau cepat
+  }
+
+  function stopAutoScroll() {
+    clearInterval(scrollInterval);
+    autoScrollActive = false;
+  }
+
+  // AUTO SLIDE FOTO (DIPERCEPAT)
+  function startGalleryScroll() {
+    const slider = document.getElementById('autoSlider');
+    galleryInterval = setInterval(() => {
+      if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth) {
+        slider.scrollTo({ left: 0, behavior: 'smooth' }); 
+      } else {
+        // Geser per satu kartu (300px) dengan durasi interval lebih singkat
+        slider.scrollBy({ left: 320, behavior: 'smooth' }); 
+      }
+    }, 1500); // Sekarang bergeser setiap 1.5 detik (sebelumnya 3 detik)
+  }
+
+  window.addEventListener('mousedown', stopAutoScroll);
+  window.addEventListener('touchstart', stopAutoScroll);
+
+  function toggleGift() {
+    const container = document.getElementById('giftContainer');
+    const btn = document.getElementById('showGiftBtn');
+    if (container.classList.contains('active')) {
+      container.classList.remove('active');
+      btn.innerHTML = '<i class="fas fa-gift"></i> Tampilkan Rekening';
+    } else {
+      container.classList.add('active');
+      btn.innerHTML = '<i class="fas fa-times"></i> Tutup Rekening';
+      setTimeout(() => { container.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+    }
+  }
+
+  function copyText(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => { alert("Berhasil disalin: " + text); });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const to = params.get("to");
+  if (to) document.getElementById("tamu").innerText = to.replace(/%20/g, " ");
+
+  const music = document.getElementById("music");
+  const musicBtn = document.getElementById("musicBtn");
+
+  function openInvitation() {
+    music.play();
+    musicBtn.classList.add("spinning");
+    document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+    
+    // Langsung aktifkan fitur scroll cepat
+    setTimeout(startAutoScroll, 1500);
+    startGalleryScroll();
+  }
+
+  function toggleMusic() {
+    if (music.paused) { music.play(); musicBtn.classList.add("spinning"); }
+    else { music.pause(); musicBtn.classList.remove("spinning"); }
+  }
+
+  const targetDate = new Date("Feb 8, 2026 07:00:00").getTime();
+  setInterval(() => {
+    const diff = targetDate - new Date().getTime();
+    if (diff > 0) {
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+    }
+  }, 1000);
+
+  function createPetal() {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+    petal.style.width = Math.random() * 10 + 10 + 'px';
+    petal.style.height = petal.style.width;
+    document.getElementById('petal-container').appendChild(petal);
+    setTimeout(() => petal.remove(), 7000);
+  }
+  setInterval(createPetal, 500);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
